@@ -126,6 +126,14 @@ def render(source: Path, tag: str, root: Path = ROOT) -> dict[str, bytes]:
         }
     manifest_path = f"{DESTINATION}/manifest.json"
     manifest = json.loads(generated[manifest_path])
+    upstream_requirements = list(manifest["requirements"])
+    # Let Core's shared pyatv dependency advance; keep the tested baseline pinned below.
+    manifest["requirements"] = [
+        requirement.replace("pyatv==", "pyatv>=", 1)
+        if requirement.startswith("pyatv==")
+        else requirement
+        for requirement in upstream_requirements
+    ]
     manifest["version"] = f"{tag}.{revision}"
     # Upstream code owners do not own this downstream repository.
     manifest["codeowners"] = config["maintainers"]
@@ -152,7 +160,7 @@ def render(source: Path, tag: str, root: Path = ROOT) -> dict[str, bytes]:
     generated[".python-version"] = python_version
     requirements = [
         f"homeassistant=={tag}",
-        *manifest["requirements"],
+        *upstream_requirements,
         "pytest==9.2.0",
         "pytest-asyncio==1.5.0",
         "PyYAML==6.0.3",

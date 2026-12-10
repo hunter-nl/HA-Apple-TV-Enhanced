@@ -34,7 +34,9 @@ The remote entity is **unchanged**: upstream `remote.is_on` reports whether ther
 a control connection. It does not independently report physical/HDMI power. This
 project does not implement the broader remote/power redesign discussed in the
 original issue. Media player and remote identifiers, config-flow versions, services,
-discovery rules, and requirements stay upstream-compatible.
+discovery rules, and dependency minimums stay upstream-compatible. The manifest
+allows `pyatv>=0.18.0` so Home Assistant can update its shared dependency; tests pin
+the exact upstream version. Newer pyatv versions have not been tested here.
 
 ## Install locally
 
@@ -154,6 +156,12 @@ pull requests**, and allow read/write workflow permissions. The sync job request
 permissions. Python dependencies and action references are version/commit pinned. The official
 hassfest action uses its current upstream validator container. Review changes from
 upstream as code before merging.
+
+Hassfest reports `[MANIFEST] Domain collides with built-in core integration` as an
+expected warning because this project intentionally overrides `apple_tv`. Keep the
+original domain to preserve existing config entries and entity identifiers. This
+warning alone does not indicate a validation failure; investigate any separate errors
+if the hassfest job fails.
 
 GitHub's default bot token does not trigger a new PR CI run from its own commits;
 therefore the sync workflow runs validation and tests **before** creating the PR.

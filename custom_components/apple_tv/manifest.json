@@ -1,17 +1,30 @@
 {
   "domain": "apple_tv",
   "name": "Apple TV",
-  "categories": ["media_entertainment.tv_streaming"],
-  "codeowners": ["@hunter-nl"],
+  "categories": [
+    "media_entertainment.tv_streaming"
+  ],
+  "codeowners": [
+    "@hunter-nl"
+  ],
   "config_flow": true,
-  "connectivity": ["network"],
-  "dependencies": ["zeroconf"],
+  "connectivity": [
+    "network"
+  ],
+  "dependencies": [
+    "zeroconf"
+  ],
   "documentation": "https://github.com/hunter-nl/HA-Apple-TV-Enhanced",
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/hunter-nl/HA-Apple-TV-Enhanced/issues",
-  "loggers": ["pyatv", "srptools"],
-  "requirements": ["pyatv==0.18.0"],
+  "loggers": [
+    "pyatv",
+    "srptools"
+  ],
+  "requirements": [
+    "pyatv>=0.18.0"
+  ],
   "version": "2026.12.1.1",
   "zeroconf": [
     "_mediaremotetv._tcp.local.",

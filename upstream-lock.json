@@ -39,7 +39,7 @@
     "custom_components/apple_tv/diagnostics.py": "c7f8fc57059646e50b5071b1239f096c54db0da8895f5d29650245cdb5439681",
     "custom_components/apple_tv/entity.py": "f779d748fa24ee6be7492bb276dffaf9044b44af8fa98f21ced979a18d4f46b8",
     "custom_components/apple_tv/icons.json": "1d8db273287a03a57d467a0482572aa1526bf1b1f9439118c03da1385c49208b",
-    "custom_components/apple_tv/manifest.json": "b4a33c877ad23e4f1bb51fcecffeb5628936452d70847eb043c22c1484d368c2",
+    "custom_components/apple_tv/manifest.json": "5ee5d12970f48f4687901f9f9ee71dab2c6c035a68b3c1eaaf636725441e7197",
     "custom_components/apple_tv/media_player.py": "ee356286c29aea9fd998e7eb312d6eb9b2e02e482366f185ba9acebb5be4d07f",
     "custom_components/apple_tv/remote.py": "97bc2b8ad5cf2bd688a69e25b4cd31c6567b7903a3a9100ea31380bd2111ffc0",
     "custom_components/apple_tv/services.py": "93584baba7b9bbc64021243f504580b4fcc40e98484dd5417a8d8f108c83f189",

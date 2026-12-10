@@ -61,6 +61,11 @@ def sync_fixture(tmp_path: Path) -> tuple[Path, Path]:
     upstream = source / "homeassistant/components/apple_tv"
     upstream.parent.mkdir(parents=True)
     shutil.move(source / DESTINATION, upstream)
+    # The fixture starts from the custom output; restore Core's exact dependency pin.
+    manifest_path = upstream / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["requirements"] = ["pyatv==0.18.0"]
+    manifest_path.write_bytes(json_bytes(manifest))
     (upstream / "strings.json").write_bytes(
         json_bytes(
             {
@@ -111,7 +116,8 @@ def test_rebuild_is_deterministic(sync_fixture: tuple[Path, Path]) -> None:
     manifest = json.loads(first[f"{DESTINATION}/manifest.json"])
     assert manifest["domain"] == "apple_tv"
     assert manifest["version"] == "2026.12.1.1"
-    assert "pyatv==0.18.0" in manifest["requirements"]
+    assert "pyatv>=0.18.0" in manifest["requirements"]
+    assert "pyatv==0.18.0" in first["requirements-test.txt"].decode().splitlines()
     assert b"[%key:" not in first[f"{DESTINATION}/translations/en.json"]
     assert (
         first[f"{DESTINATION}/remote.py"]
