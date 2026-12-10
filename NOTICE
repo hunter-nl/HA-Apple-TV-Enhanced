@@ -1,0 +1,10 @@
+HA-Apple-TV-Enhanced contains the Apple TV integration from Home Assistant Core.
+Copyright the Home Assistant Authors and contributors.
+Upstream: https://github.com/home-assistant/core
+Source provenance and exact upstream revision: upstream-lock.json
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+Downstream modifications: active playback takes precedence over standby power;
+custom integration metadata and resolved English translations. Maintenance scripts,
+tests and workflows are provided under the same Apache-2.0 license.
+Upstream maintainers are not responsible for this downstream project.

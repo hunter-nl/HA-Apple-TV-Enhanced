@@ -1,0 +1,61 @@
+name: Sync stable upstream
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional stable Core tag (YYYY.M.P); blank selects latest stable"
+        type: string
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: sync-upstream-stable
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Import stable integration and apply patches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          args=()
+          if [ -n "$REQUESTED_TAG" ]; then args+=(--tag "$REQUESTED_TAG"); fi
+          python -m scripts.sync_upstream "${args[@]}"
+      - name: Set candidate Python version
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m scripts.validate
+      - run: ruff check scripts tests
+      - run: ruff format --check scripts tests
+      - run: pytest -q
+      - uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235
+      - name: Create or update candidate pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/upstream-stable
+          delete-branch: true
+          commit-message: "Sync stable Home Assistant Apple TV integration"
+          title: "Sync stable Home Assistant Apple TV integration"
+          body: |
+            Rebuilt from a stable Home Assistant Core release with downstream patches applied.
+            Review upstream-lock.json for the source commit, version, requirements, and hashes.
+            Metadata validation, formatting, and real HA/pyatv tests passed before this PR was created.
+            Review compatibility and test on an Apple TV before merging and releasing.
+          add-paths: |
+            custom_components/apple_tv
+            upstream-lock.json
+            hacs.json
+            requirements-test.txt
+            .python-version
+            LICENSE

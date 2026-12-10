@@ -1,0 +1,12 @@
+--- a/custom_components/apple_tv/media_player.py
++++ b/custom_components/apple_tv/media_player.py
+@@ -219,6 +219,9 @@
+         if self.atv is None:
+             # A lost control connection does not mean the device was powered off.
+             return None if self.manager.is_on else MediaPlayerState.OFF
++        # Audio can keep playing while the Apple TV reports standby power.
++        if self._playing and self._playing.device_state is DeviceState.Playing:
++            return MediaPlayerState.PLAYING
+         if (
+             self._is_feature_available(FeatureName.PowerState)
+             and self.atv.power.power_state is PowerState.Off
