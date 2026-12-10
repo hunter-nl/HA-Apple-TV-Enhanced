@@ -34,7 +34,6 @@ def test_active_playback_wins(player: AppleTvMediaPlayer, power: PowerState) -> 
     [
         DeviceState.Idle,
         DeviceState.Loading,
-        DeviceState.Paused,
         DeviceState.Seeking,
         DeviceState.Stopped,
     ],
@@ -48,6 +47,13 @@ def test_standby_without_playback_is_off(player: AppleTvMediaPlayer, state: Devi
 def test_standby_without_metadata(player: AppleTvMediaPlayer) -> None:
     player.atv.power.power_state = PowerState.Off
     assert player.state is MediaPlayerState.OFF
+
+
+@pytest.mark.parametrize("power", [PowerState.On, PowerState.Off, PowerState.Unknown])
+def test_paused_playback_wins(player: AppleTvMediaPlayer, power: PowerState) -> None:
+    player.atv.power.power_state = power
+    player._playing = Playing(device_state=DeviceState.Paused)
+    assert player.state is MediaPlayerState.PAUSED
 
 
 @pytest.mark.parametrize(
@@ -70,7 +76,7 @@ def test_awake_mapping(
 def test_unsupported_power_state_uses_playback(player: AppleTvMediaPlayer) -> None:
     player.atv.power.power_state = PowerState.Off
     player._is_feature_available.return_value = False
-    player._playing = Playing(device_state=DeviceState.Paused)
+    player._playing = Playing(device_state=DeviceState.Stopped)
     assert player.state is MediaPlayerState.PAUSED
     player._is_feature_available.assert_called_with(FeatureName.PowerState)
 
@@ -83,20 +89,27 @@ def test_unsupported_power_state_uses_playback(player: AppleTvMediaPlayer) -> No
         (False, False, MediaPlayerState.OFF),
     ],
 )
+@pytest.mark.parametrize("state", [DeviceState.Playing, DeviceState.Paused])
 def test_disconnect_does_not_reuse_playing(
-    player: AppleTvMediaPlayer, is_connecting: bool, is_on: bool, expected: MediaPlayerState | None
+    player: AppleTvMediaPlayer,
+    is_connecting: bool,
+    is_on: bool,
+    expected: MediaPlayerState | None,
+    state: DeviceState,
 ) -> None:
-    player._playing = Playing(device_state=DeviceState.Playing)
+    player._playing = Playing(device_state=state)
     player.atv = None
     player.manager.is_connecting = is_connecting
     player.manager.is_on = is_on
     assert player.state is expected
 
 
+@pytest.mark.parametrize("state", [DeviceState.Playing, DeviceState.Paused])
 def test_reconnecting_with_connection_does_not_report_cached_playback(
     player: AppleTvMediaPlayer,
+    state: DeviceState,
 ) -> None:
-    player._playing = Playing(device_state=DeviceState.Playing)
+    player._playing = Playing(device_state=state)
     player.manager.is_connecting = True
     assert player.state is None
 
@@ -109,8 +122,14 @@ def test_push_and_power_updates(player: AppleTvMediaPlayer) -> None:
     player.powerstate_update(PowerState.On, PowerState.Off)
     assert player.state is MediaPlayerState.PLAYING
     player.playstatus_update(Mock(), Playing(device_state=DeviceState.Paused))
+    assert player.state is MediaPlayerState.PAUSED
+    player.powerstate_update(PowerState.On, PowerState.Off)
+    assert player.state is MediaPlayerState.PAUSED
+    player.playstatus_update(Mock(), Playing(device_state=DeviceState.Playing))
+    assert player.state is MediaPlayerState.PLAYING
+    player.playstatus_update(Mock(), Playing(device_state=DeviceState.Stopped))
     assert player.state is MediaPlayerState.OFF
-    assert player.async_write_ha_state.call_count == 3
+    assert player.async_write_ha_state.call_count == 6
 
 
 def test_remote_retains_connection_semantics(player: AppleTvMediaPlayer) -> None:

@@ -4,7 +4,7 @@
   "repository": "https://github.com/home-assistant/core.git",
   "python_requires": ">=3.14.2",
   "python_version": "3.14.10",
-  "integration_version": "2026.12.1.1",
+  "integration_version": "2026.12.1.2",
   "source_sha256": {
     ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
     "LICENSE.md": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -26,7 +26,7 @@
     "pyproject.toml": "552067cf8ec91bb308dd2183789f6bfa9d0bfa5dd0040c3a5b53d1cf06416326"
   },
   "patch_sha256": {
-    "0001-background-playback.patch": "f481fc25fa802ace3eb2268910e6ab0e15f18d5065cbae8d25d4de4953be0471"
+    "0001-background-playback.patch": "946ce61f9396fe579f053a8accaf36b62cf8d18858a4f9df43440703ec2396bc"
   },
   "generated_sha256": {
     ".python-version": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
@@ -39,8 +39,8 @@
     "custom_components/apple_tv/diagnostics.py": "c7f8fc57059646e50b5071b1239f096c54db0da8895f5d29650245cdb5439681",
     "custom_components/apple_tv/entity.py": "f779d748fa24ee6be7492bb276dffaf9044b44af8fa98f21ced979a18d4f46b8",
     "custom_components/apple_tv/icons.json": "1d8db273287a03a57d467a0482572aa1526bf1b1f9439118c03da1385c49208b",
-    "custom_components/apple_tv/manifest.json": "5ee5d12970f48f4687901f9f9ee71dab2c6c035a68b3c1eaaf636725441e7197",
-    "custom_components/apple_tv/media_player.py": "ee356286c29aea9fd998e7eb312d6eb9b2e02e482366f185ba9acebb5be4d07f",
+    "custom_components/apple_tv/manifest.json": "a2520f7b0b463aaf85070ca43e6831a9730b0e91349644a8f8638e9763264d8f",
+    "custom_components/apple_tv/media_player.py": "2f591d93c6e4d4834e852cd357fdb930b40387f7e84057449164b8de83c8069b",
     "custom_components/apple_tv/remote.py": "97bc2b8ad5cf2bd688a69e25b4cd31c6567b7903a3a9100ea31380bd2111ffc0",
     "custom_components/apple_tv/services.py": "93584baba7b9bbc64021243f504580b4fcc40e98484dd5417a8d8f108c83f189",
     "custom_components/apple_tv/services.yaml": "3504c092976c800f94b004b6d21bc8288ed0f6f10be75a34dfc7d732259e0cc9",

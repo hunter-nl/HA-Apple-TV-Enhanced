@@ -5,8 +5,8 @@ relocated to `custom_components/apple_tv`. Use `git diff --no-index` or `git dif
 to create unified patches with `a/custom_components/...` and `b/custom_components/...` paths.
 
 `0001-background-playback.patch` checks active playback after connection guards and
-before the power check. Only `DeviceState.Playing` overrides `PowerState.Off`.
-Paused, stopped, idle and loading states keep upstream behavior. The remote platform
+before the power check. `DeviceState.Playing` and `DeviceState.Paused` override
+`PowerState.Off`. Stopped, seeking, idle and loading states keep upstream behavior. The remote platform
 is unchanged: its on/off state represents the control connection, not HDMI power.
 
 A conflict or an already-applied patch aborts synchronization before updating files.

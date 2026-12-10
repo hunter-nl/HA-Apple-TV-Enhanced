@@ -115,7 +115,7 @@ def test_rebuild_is_deterministic(sync_fixture: tuple[Path, Path]) -> None:
     verify_managed(root)
     manifest = json.loads(first[f"{DESTINATION}/manifest.json"])
     assert manifest["domain"] == "apple_tv"
-    assert manifest["version"] == "2026.12.1.1"
+    assert manifest["version"] == "2026.12.1.2"
     assert "pyatv>=0.18.0" in manifest["requirements"]
     assert "pyatv==0.18.0" in first["requirements-test.txt"].decode().splitlines()
     assert b"[%key:" not in first[f"{DESTINATION}/translations/en.json"]

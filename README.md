@@ -1,7 +1,7 @@
 # HA Apple TV Enhanced
 
 A standalone downstream copy of Home Assistant's Apple TV integration, with a small
-patch for music that keeps playing while Apple TV reports standby power.
+patch for music that is playing or paused while Apple TV reports standby power.
 
 This is a custom integration using the original **`apple_tv` domain**. It replaces
 the entire built-in integration while installed. It is not affiliated with Home
@@ -11,7 +11,7 @@ Assistant, Apple, or pyatv, and does not modify Home Assistant Core on disk.
 
 - Source: [Home Assistant Core 2026.12.1](https://github.com/home-assistant/core/tree/2026.12.1/homeassistant/components/apple_tv).
 - Exact source commit: `75c9cebdc3bfc891520c653592443fd8d13ca88c`.
-- Custom version: `2026.12.1.1` (Core tag plus downstream revision).
+- Custom version: `2026.12.1.2` (Core tag plus downstream revision).
 - Runtime baseline: Home Assistant **2026.12.1**, Python **3.14.2+**, pyatv **0.18.0**.
 - `.python-version` follows upstream's development Python pin (3.14.10 at this baseline).
 - Tests use actual Home Assistant and pyatv packages with mocked devices. No physical
@@ -20,13 +20,14 @@ Assistant, Apple, or pyatv, and does not modify Home Assistant Core on disk.
 | Connection | pyatv playback | pyatv power | Media player state |
 | --- | --- | --- | --- |
 | Connected | Playing | Off, on, or unknown | Playing |
-| Connected | Idle, loading, paused, seeking, or stopped | Off | Off |
+| Connected | Paused | Off, on, or unknown | Paused |
+| Connected | Idle, loading, seeking, or stopped | Off | Off |
 | Connected | Paused, seeking, or stopped | On | Paused |
 | Connected | Idle or loading | On | Idle |
 | Connecting, or unexpectedly disconnected while logically on | Cached playing | Any | Unknown |
 | Intentionally disconnected | Cached playing | Any | Off |
 
-Only active `DeviceState.Playing` takes priority over standby power. Connection
+Explicit `DeviceState.Playing` and `DeviceState.Paused` take priority over standby power. Connection
 checks still run first. This cannot recover playback status that pyatv does not
 provide, and metadata can still be stale until pyatv sends another update.
 

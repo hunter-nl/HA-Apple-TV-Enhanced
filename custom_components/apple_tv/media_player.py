@@ -219,9 +219,12 @@ class AppleTvMediaPlayer(
         if self.atv is None:
             # A lost control connection does not mean the device was powered off.
             return None if self.manager.is_on else MediaPlayerState.OFF
-        # Audio can keep playing while the Apple TV reports standby power.
-        if self._playing and self._playing.device_state is DeviceState.Playing:
-            return MediaPlayerState.PLAYING
+        # Background audio can be playing or paused while power reports standby.
+        if self._playing:
+            if self._playing.device_state is DeviceState.Playing:
+                return MediaPlayerState.PLAYING
+            if self._playing.device_state is DeviceState.Paused:
+                return MediaPlayerState.PAUSED
         if (
             self._is_feature_available(FeatureName.PowerState)
             and self.atv.power.power_state is PowerState.Off
